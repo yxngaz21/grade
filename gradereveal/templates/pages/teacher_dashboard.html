@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard - ExamGrader Platform</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="h-8 w-8 text-primary-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-semibold text-slate-900">ExamGrader</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="teacher_dashboard.html" class="text-primary-600 hover:text-primary-700 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="student_access.html" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Students</a>
+                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Support</a>
+                    </div>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-primary-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-slate-700 user-name">Prof. Johnson</span>
+                    </div>
+                    <button onclick="logout()" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500" onclick="toggleMobileMenu()">
+                        <svg class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-slate-200">
+                <a href="homepage.html" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="teacher_dashboard.html" class="text-primary-600 block px-3 py-2 rounded-md text-base font-medium">Dashboard</a>
+                <a href="student_access.html" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Students</a>
+                <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Support</a>
+                <button onclick="logout()" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Teacher Dashboard</h1>
+            <p class="text-lg text-slate-600">Upload and manage your exam materials with AI-powered grading assistance.</p>
+        </div>
+
+        <!-- Upload Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-xl shadow-card border border-slate-200 p-6 lg:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-slate-900 mb-2">Upload Exam Materials</h2>
+                    <p class="text-slate-600">Upload exam questions, answer keys, and student responses for AI-powered grading.</p>
+                </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+    
+    <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors duration-300 cursor-pointer upload-box" data-file-type="questions">
+        <svg class="mx-auto h-8 w-8 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <p class="font-medium text-sm text-slate-900">Question Paper (1 File)</p>
+        <p class="text-xs text-slate-500 max-w-full truncate" data-file-name=""></p>
+    </div>
+
+    <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors duration-300 cursor-pointer upload-box" data-file-type="key">
+        <svg class="mx-auto h-8 w-8 text-slate-400 mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+        <p class="font-medium text-sm text-slate-900">Answer Key (1 File)</p>
+        <p class="text-xs text-slate-500 max-w-full truncate" data-file-name=""></p>
+    </div>
+
+    <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors duration-300 cursor-pointer upload-box" data-file-type="responses">
+        <svg class="mx-auto h-8 w-8 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m0 0l-6.75-6.75M12 19.5l6.75-6.75"/></svg>
+        <p class="font-medium text-sm text-slate-900">Student Answer Sheets</p>
+        <p class="text-xs text-slate-500" data-file-name=""></p>
+    </div>
+</div>
+
+<input type="file" id="file-input" class="invisible absolute pointer-events-none" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+
+                <!-- File Type Indicators -->
+                <div class="grid md:grid-cols-3 gap-4 mt-6">
+                    <div class="flex items-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-slate-900">Exam Questions</h3>
+                            <p class="text-sm text-slate-600">PDF, DOC, DOCX</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-slate-900">Answer Keys</h3>
+                            <p class="text-sm text-slate-600">PDF, DOC, DOCX</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 8.12,16.5 8.91,15.77C9.71,15.04 10.69,14.5 11.71,14.21C12.73,13.93 13.79,13.88 14.83,14.07C15.87,14.26 16.85,14.67 17.69,15.27C18.53,15.88 19.21,16.67 19.66,17.57C20.11,18.47 20.33,19.46 20.29,20.46C20.26,21.46 19.96,22.44 19.42,23.28C18.88,24.12 18.12,24.8 17.22,25.25L7.07,18.28M16.93,5.72C16.5,6.62 15.88,7.5 15.09,8.23C14.29,8.96 13.31,9.5 12.29,9.79C11.27,10.07 10.21,10.12 9.17,9.93C8.13,9.74 7.15,9.33 6.31,8.73C5.47,8.12 4.79,7.33 4.34,6.43C3.89,5.53 3.67,4.54 3.71,3.54C3.74,2.54 4.04,1.56 4.58,0.72C5.12,0.12 5.88,0.2 6.78,0.75L16.93,5.72Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-slate-900">Student Responses</h3>
+                            <p class="text-sm text-slate-600">PDF, JPG, PNG</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="mt-6 hidden" id="upload-progress">
+                    <div class="bg-slate-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-slate-700">Uploading files...</span>
+                            <span class="text-sm text-slate-500" id="progress-text">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Files List -->
+                <div class="mt-6 hidden" id="selected-files">
+                    <h3 class="text-lg font-medium text-slate-900 mb-3">Selected Files</h3>
+                    <div class="space-y-2" id="files-list">
+                        <!-- Files will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic Tagging Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-xl shadow-card border border-slate-200 p-6 lg:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-slate-900 mb-2">Topic Organization</h2>
+                    <p class="text-slate-600">Categorize your exam materials with topics and custom tags for better organization.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Subject Selection -->
+                    <div>
+                        <label for="subject-select" class="block text-sm font-medium text-slate-700 mb-2">Subject</label>
+                        <select id="subject-select" class="input">
+                            <option value>Select Subject</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="biology">Biology</option>
+                            <option value="english">English</option>
+                            <option value="history">History</option>
+                            <option value="computer-science">Computer Science</option>
+                        </select>
+                    </div>
+
+<div>
+    <label for="grade-select" class="block text-sm font-medium text-slate-700 mb-2">Semester</label>
+    <select id="grade-select" class="input">
+        <option value>Select Semester</option>
+        <option value="Semester 1">Semester 1</option>
+        <option value="Semester 2">Semester 2</option>
+        <option value="Semester 3">Semester 3</option>
+        <option value="Semester 4">Semester 4</option>
+        <option value="Semester 5">Semester 5</option>
+        <option value="Semester 6">Semester 6</option>
+        <option value="Semester 7">Semester 7</option>
+        <option value="Semester 8">Semester 8</option>
+    </select>
+</div>
+
+                    <!-- Custom Tags -->
+                    <div class="md:col-span-2">
+                        <label for="custom-tags" class="block text-sm font-medium text-slate-700 mb-2">Custom Tags</label>
+                        <div class="flex flex-wrap gap-2 mb-3" id="tags-container">
+                            <!-- Tags will be added here -->
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="custom-tags" class="input flex-1" placeholder="Add custom tags (press Enter to add)" />
+                            <button type="button" class="btn btn-secondary" onclick="addTag()">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Add Tag
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                    <button type="button" class="btn btn-primary flex-1 sm:flex-none" onclick="processUpload()">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        Upload & Process
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="clearAll()">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        Clear All
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Previously Uploaded Exams -->
+        <section>
+            <div class="bg-white rounded-xl shadow-card border border-slate-200 p-6 lg:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-slate-900 mb-2">Previously Uploaded Exams</h2>
+                        <p class="text-slate-600">Manage and review your uploaded exam materials.</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0">
+                        <button type="button" class="btn btn-secondary">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                            </svg>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="hidden lg:block overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Exam Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Subject</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Upload Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Students</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-slate-900">Midterm Exam - Chapter 1-5</div>
+                                    <div class="text-sm text-slate-500">mathematics_midterm_2025.pdf</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge badge-primary">Mathematics</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    Sep 24, 2025
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    28 students
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge badge-success">Processed</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex space-x-2">
+                                        <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-900">View</a>
+                                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900">Edit</a>
+                                        <a href="javascript:void(0)" class="text-error-600 hover:text-error-900">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-slate-900">Physics Quiz - Mechanics</div>
+                                    <div class="text-sm text-slate-500">physics_quiz_mechanics.pdf</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge" style="background-color: var(--color-warning-100); color: var(--color-warning-700);">Physics</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    Sep 22, 2025
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    32 students
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge badge-warning">Processing</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex space-x-2">
+                                        <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-900">View</a>
+                                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900">Edit</a>
+                                        <a href="javascript:void(0)" class="text-error-600 hover:text-error-900">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-slate-900">Chemistry Lab Report</div>
+                                    <div class="text-sm text-slate-500">chemistry_lab_organic.pdf</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge" style="background-color: var(--color-accent-100); color: var(--color-accent-700);">Chemistry</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    Sep 20, 2025
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    25 students
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="badge badge-success">Processed</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex space-x-2">
+                                        <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-900">View</a>
+                                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900">Edit</a>
+                                        <a href="javascript:void(0)" class="text-error-600 hover:text-error-900">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View -->
+                <div class="lg:hidden space-y-4">
+                    <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-medium text-slate-900">Midterm Exam - Chapter 1-5</h3>
+                                <p class="text-sm text-slate-500">mathematics_midterm_2025.pdf</p>
+                            </div>
+                            <span class="badge badge-success">Processed</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-3">
+                            <span>Mathematics • Sep 24, 2025</span>
+                            <span>28 students</span>
+                        </div>
+                        <div class="flex space-x-3 text-sm">
+                            <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-900 font-medium">View</a>
+                            <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900">Edit</a>
+                            <a href="javascript:void(0)" class="text-error-600 hover:text-error-900">Delete</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-medium text-slate-900">Physics Quiz - Mechanics</h3>
+                                <p class="text-sm text-slate-500">physics_quiz_mechanics.pdf</p>
+                            </div>
+                            <span class="badge badge-warning">Processing</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-3">
+                            <span>Physics • Sep 22, 2025</span>
+                            <span>32 students</span>
+                        </div>
+                        <div class="flex space-x-3 text-sm">
+                            <a href="javascript:void(0)" class="text-primary-600 hover:text-primary-900 font-medium">View</a>
+                            <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900">Edit</a>
+                            <a href="javascript:void(0)" class="text-error-600 hover:text-error-900">Delete</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State (hidden by default) -->
+                <div class="text-center py-12 hidden" id="empty-state">
+                    <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-slate-900">No exams uploaded</h3>
+                    <p class="mt-1 text-sm text-slate-500">Get started by uploading your first exam materials.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="fixed top-4 right-4 z-50 hidden" id="notification">
+        <div class="bg-white rounded-lg shadow-lg border border-slate-200 p-4 max-w-sm">
+            <div class="flex items-center">
+                <div class="flex-shrink-0" id="notification-icon"></div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-slate-900" id="notification-title">Success</p>
+                    <p class="text-sm text-slate-500" id="notification-message">Files uploaded successfully!</p>
+                </div>
+                <div class="ml-auto pl-3">
+                    <button type="button" class="text-slate-400 hover:text-slate-500" onclick="hideNotification()">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const supabase = window.supabase.createClient(
+  'https://vhlsrdrijhwvfqygseng.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobHNyZHJpamh3dmZxeWdzZW5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzMjYwNjksImV4cCI6MjA3NDkwMjA2OX0.KHO6Xyrg5wb3nSio4mJGcMPP1e1XH4XOkzC-dYr9mkY'
+);
+
+// ==================== NOTIFICATION ====================
+function showNotification(type, title, message) {
+  const notification = document.getElementById('notification');
+  document.getElementById('notification-title').textContent = title;
+  document.getElementById('notification-message').innerHTML = message;
+  const icon = document.getElementById('notification-icon');
+  icon.innerHTML = type === 'success'
+    ? '<svg class="h-6 w-6 text-success-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>'
+    : '<svg class="h-6 w-6 text-error-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>';
+  notification.classList.remove('hidden');
+  setTimeout(() => notification.classList.add('hidden'), 4000);
+}
+
+// ==================== AUTH ====================
+async function checkAuth() {
+  const { data: { session }, error: authError } = await supabase.auth.getSession();
+  console.log('Auth Context:', { session, authError });
+  if (authError || !session) {
+    showNotification('error', 'Auth Error', 'Please log in to upload.');
+    return false;
+  }
+  return true;
+}
+window.logout = async function() {
+  const { error } = await supabase.auth.signOut();
+  if (error) console.error('Logout error:', error);
+  window.location.href = 'teacher_login.html';
+};
+
+// ==================== FILE & TAG LOGIC ====================
+let selectedFiles = { questions: [], key: [], responses: [] };
+let examTags = [];
+
+document.querySelectorAll('.upload-box').forEach(box => {
+  box.addEventListener('click', function() {
+    const type = box.getAttribute('data-file-type');
+    const input = document.getElementById('file-input');
+    input.setAttribute('data-type', type);
+    input.value = '';
+    input.click();
+  });
+});
+
+document.getElementById('file-input').addEventListener('change', function(e) {
+  const type = e.target.getAttribute('data-type');
+  const files = Array.from(e.target.files);
+  if (type === 'questions') {
+    selectedFiles.questions = files;
+    document.querySelector('.upload-box[data-file-type="questions"] [data-file-name]').textContent =
+      files.map(f => f.name).join(', ');
+  } else if (type === 'key') {
+    selectedFiles.key = files;
+    document.querySelector('.upload-box[data-file-type="key"] [data-file-name]').textContent =
+      files.map(f => f.name).join(', ');
+  } else if (type === 'responses') {
+    selectedFiles.responses = files;
+    document.querySelector('.upload-box[data-file-type="responses"] [data-file-name]').textContent =
+      files.map(f => f.name).join(', ');
+  }
+  updateSelectedFilesList();
+});
+
+function updateSelectedFilesList() {
+  const filesList = document.getElementById('files-list');
+  const selectedFilesDiv = document.getElementById('selected-files');
+  filesList.innerHTML = '';
+  let hasFiles = false;
+  if (selectedFiles.questions.length > 0) {
+    hasFiles = true;
+    filesList.innerHTML += `<div><strong>Question Papers:</strong> ${selectedFiles.questions.map(f => f.name).join(', ')}</div>`;
+  }
+  if (selectedFiles.key.length > 0) {
+    hasFiles = true;
+    filesList.innerHTML += `<div><strong>Answer Keys:</strong> ${selectedFiles.key.map(f => f.name).join(', ')}</div>`;
+  }
+  if (selectedFiles.responses.length > 0) {
+    hasFiles = true;
+    filesList.innerHTML += `<div><strong>Student Sheets:</strong> ${selectedFiles.responses.map(f => f.name).join(', ')}</div>`;
+  }
+  selectedFilesDiv.classList.toggle('hidden', !hasFiles);
+}
+
+// Tags
+document.getElementById('custom-tags').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    addTag();
+  }
+});
+window.addTag = function() {
+  const input = document.getElementById('custom-tags');
+  const val = input.value.trim();
+  if (val && !examTags.includes(val)) {
+    examTags.push(val);
+    renderTags();
+    input.value = '';
+  }
+};
+function renderTags() {
+  const container = document.getElementById('tags-container');
+  container.innerHTML = '';
+  examTags.forEach(tag => {
+    const tagEl = document.createElement('span');
+    tagEl.className = 'px-2 py-1 bg-primary-100 text-primary-700 rounded mr-2 text-xs flex items-center';
+    tagEl.textContent = tag;
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'ml-1 text-error-500 hover:text-error-700';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.onclick = () => {
+      examTags = examTags.filter(t => t !== tag);
+      renderTags();
+    };
+    tagEl.appendChild(removeBtn);
+    container.appendChild(tagEl);
+  });
+}
+window.clearAll = function() {
+  selectedFiles = { questions: [], key: [], responses: [] };
+  examTags = [];
+  document.getElementById('custom-tags').value = '';
+  document.getElementById('subject-select').selectedIndex = 0;
+  document.getElementById('grade-select').selectedIndex = 0;
+  updateSelectedFilesList();
+  renderTags();
+};
+
+// ==================== UPLOAD ====================
+async function uploadFile(bucket, path, file) {
+  const { data, error } = await supabase.storage.from(bucket).upload(path, file, { cacheControl: '3600', upsert: false });
+  if (error) throw error;
+  return data.path;
+}
+
+window.processUpload = async function() {
+  const subject = document.getElementById('subject-select').value;
+  const semester = document.getElementById('grade-select').value;
+  if (!selectedFiles.questions.length || !selectedFiles.key.length || !selectedFiles.responses.length) {
+    showNotification('error', 'Missing Files', 'Please select all required files.');
+    return;
+  }
+  if (!subject || subject === 'Select Subject' || !semester || semester === 'Select Semester') {
+    showNotification('error', 'Missing Info', 'Please select subject and semester.');
+    return;
+  }
+
+  if (!await checkAuth()) return;
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    showNotification('error', 'Auth Error', 'User not logged in.');
+    return;
+  }
+
+  document.getElementById('upload-progress').classList.remove('hidden');
+  const updateProgress = val => {
+    document.getElementById('progress-fill').style.width = val + '%';
+    document.getElementById('progress-text').textContent = Math.round(val) + '%';
+  };
+  updateProgress(10);
+
+  const examId = crypto.randomUUID();
+  const baseFolder = `${user.id}/${examId}/`;
+  const questionFolder = baseFolder + 'question_paper/';
+  const keyFolder = baseFolder + 'answer_key/';
+  const answerFolder = baseFolder + 'answer_sheets/';
+
+  let questionPaths = [], keyPaths = [], studentPaths = [];
+
+  try {
+    // Upload question papers
+    for (const file of selectedFiles.questions) {
+      const qPath = questionFolder + file.name;
+      await uploadFile('exam-materials', qPath, file);
+      questionPaths.push(qPath);
+    }
+    updateProgress(30);
+
+    // Upload answer keys
+    for (const file of selectedFiles.key) {
+      const kPath = keyFolder + file.name;
+      await uploadFile('exam-materials', kPath, file);
+      keyPaths.push(kPath);
+    }
+    updateProgress(50);
+
+    // Upload student sheets
+    for (let i = 0; i < selectedFiles.responses.length; i++) {
+      const file = selectedFiles.responses[i];
+      const sPath = answerFolder + file.name;
+      await uploadFile('exam-materials', sPath, file);
+      studentPaths.push(sPath);
+      updateProgress(50 + ((i + 1) / selectedFiles.responses.length) * 40);
+    }
+  } catch (err) {
+    console.error('Upload Error:', err);
+    showNotification('error', 'Upload Failed', err.message);
+    document.getElementById('upload-progress').classList.add('hidden');
+    return;
+  }
+
+  updateProgress(100);
+  
+  const insertData = {
+    id: examId,
+    teacher_id: user.id,
+    exam_name: selectedFiles.questions[0]?.name.replace(/\.[^/.]+$/, '').replace(/_/g, ' '),
+    subject,
+    semester,
+    tags: examTags,
+    question_paper_path: questionPaths,
+    answer_key_path: keyPaths,
+    student_sheet_paths: studentPaths,
+    upload_date: new Date().toISOString(),
+    status: 'uploaded',
+    students_count: studentPaths.length
+  };
+
+  const { error: dbError } = await supabase.from('exams').insert([insertData]);
+  document.getElementById('upload-progress').classList.add('hidden');
+  if (dbError) {
+    console.error('DB Insert Error:', dbError);
+    showNotification('error', 'Database Error', dbError.message);
+    return;
+  }
+
+  showNotification('success', 'Upload Complete', 'Exam materials uploaded successfully.');
+  window.clearAll();
+  fetchExams();
+};
+
+// ==================== FETCH & DELETE ====================
+async function fetchExams() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+  const { data, error } = await supabase.from('exams').select('*').eq('teacher_id', user.id).order('upload_date', { ascending: false });
+  const tableBody = document.querySelector('tbody');
+  if (!tableBody) return;
+  tableBody.innerHTML = '';
+  if (error || !data || data.length === 0) {
+    document.getElementById('empty-state').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('empty-state').classList.add('hidden');
+
+  data.forEach(exam => {
+    const qLinks = (exam.question_paper_path || []).map(p => `<a href="${supabase.storage.from('exam-materials').getPublicUrl(p).data.publicUrl}" target="_blank">${p.split('/').pop()}</a>`).join(', ');
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-slate-50';
+    tr.innerHTML = `
+      <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm font-medium text-slate-900">${exam.exam_name}</div>
+        <div class="text-sm text-slate-500">${exam.subject}</div>
+      </td>
+      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${new Date(exam.upload_date).toLocaleDateString()}</td>
+      <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${exam.students_count} students</td>
+      <td class="px-6 py-4 whitespace-nowrap"><span class="badge badge-success">${exam.status}</span></td>
+      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+        ${qLinks}
+        <a href="#" class="text-error-600 hover:text-error-900 ml-2" onclick="deleteExam('${exam.id}')">Delete</a>
+      </td>`;
+    tableBody.appendChild(tr);
+  });
+}
+
+window.deleteExam = async function(id) {
+  if (!confirm('Are you sure you want to delete this exam and all associated files?')) return;
+  const { data, error } = await supabase.from('exams').select('*').eq('id', id).single();
+  if (error || !data) {
+    showNotification('error', 'Delete Error', 'Could not fetch exam details.');
+    return;
+  }
+  const allPaths = [
+    ...(data.question_paper_path || []),
+    ...(data.answer_key_path || []),
+    ...(data.student_sheet_paths || [])
+  ];
+  const { error: storageError } = await supabase.storage.from('exam-materials').remove(allPaths);
+  if (storageError) {
+    console.error('Storage delete error:', storageError);
+    showNotification('error', 'Delete Error', storageError.message);
+    return;
+  }
+  const { error: delError } = await supabase.from('exams').delete().eq('id', id);
+  if (delError) {
+    showNotification('error', 'Database Error', delError.message);
+    return;
+  }
+  showNotification('success', 'Exam Deleted', 'Exam and all files deleted.');
+  fetchExams();
+};
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!await checkAuth()) {
+    window.location.href = 'teacher_login.html';
+    return;
+  }
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    document.querySelectorAll('.user-name').forEach(el =>
+      el.textContent = user.user_metadata?.full_name || user.email || 'Teacher'
+    );
+  }
+  fetchExams();
+});
+</script>
+
+</body>
+</html>
+

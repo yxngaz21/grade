@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Signup - ExamGrader Platform</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <!-- Background Pattern (full page) -->
+    <div class="fixed inset-0 -z-10 min-h-screen w-full">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-50 to-blue-50 opacity-70"></div>
+        <svg class="absolute top-0 left-0 w-full h-full opacity-5" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid)"/>
+        </svg>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="h-8 w-8 text-primary-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-semibold text-slate-900">ExamGrader</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="teacher_login.html" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Teachers</a>
+                        <a href="student_access.html" class="text-primary-600 hover:text-primary-700 px-3 py-2 rounded-md text-sm font-medium transition-colors">Students</a>
+                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Support</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500" onclick="toggleMobileMenu()">
+                        <svg class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-slate-200">
+                <a href="homepage.html" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="teacher_login.html" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Teachers</a>
+                <a href="student_access.html" class="text-primary-600 block px-3 py-2 rounded-md text-base font-medium">Students</a>
+                <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="javascript:void(0)" class="text-slate-600 hover:text-slate-900 block px-3 py-2 rounded-md text-base font-medium">Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- General Error Message -->
+            <div id="generalError" class="hidden mt-4 text-sm text-error-600 text-center"></div>
+
+            <!-- Signup Card -->
+            <div class="bg-white rounded-2xl shadow-card p-8 border border-slate-200 mb-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-slate-900 mb-3">Create Student Account</h1>
+                    <p class="text-lg text-slate-600 mb-6">
+                        Sign up for enhanced features, personalized learning, and progress tracking.
+                    </p>
+                </div>
+
+                <!-- Enhanced Account Signup Form -->
+                <form id="studentSignupForm" class="space-y-6" autocomplete="off">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-slate-700 mb-2">
+                                Full Name *
+                            </label>
+                            <input id="fullName" name="fullName" type="text" required class="input w-full" placeholder="Enter your full name" aria-describedby="fullNameError" />
+                            <div id="fullNameError" class="hidden mt-1 text-sm text-error-600" role="alert"></div>
+                        </div>
+                        <!-- Student ID -->
+                        <div>
+                            <label for="signupStudentId" class="block text-sm font-medium text-slate-700 mb-2">
+                                Student ID *
+                            </label>
+                            <input id="signupStudentId" name="signupStudentId" type="text" required class="input w-full" placeholder="Ex: BLENU4CSE23210" aria-describedby="signupStudentIdError" />
+                            <div id="signupStudentIdError" class="hidden mt-1 text-sm text-error-600" role="alert"></div>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div>
+                        <label for="studentEmail" class="block text-sm font-medium text-slate-700 mb-2">
+                            Email Address *
+                        </label>
+                        <input id="studentEmail" name="studentEmail" type="email" required class="input w-full" placeholder="Enter your email address" autocomplete="new-email" aria-describedby="studentEmailError" />
+                        <div id="studentEmailError" class="hidden mt-1 text-sm text-error-600" role="alert"></div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Semester -->
+                        <div>
+                            <label for="semester" class="block text-sm font-medium text-slate-700 mb-2">
+                                Semester *
+                            </label>
+                            <select id="semester" name="semester" required class="input w-full" aria-describedby="semesterError">
+                                <option value="">Select your semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                            <div id="semesterError" class="hidden mt-1 text-sm text-error-600" role="alert"></div>
+                        </div>
+                        <!-- Password -->
+                        <div>
+                            <label for="studentPassword" class="block text-sm font-medium text-slate-700 mb-2">
+                                Password *
+                            </label>
+                            <input id="studentPassword" name="studentPassword" type="password" required class="input w-full" placeholder="Create a password" autocomplete="new-password" aria-describedby="studentPasswordError" />
+                            <div id="studentPasswordError" class="hidden mt-1 text-sm text-error-600" role="alert"></div>
+                        </div>
+                    </div>
+                    <button type="submit" id="signupBtn" class="btn btn-success w-full py-3 text-base font-medium relative">
+                        <span id="signupText">Create Student Account</span>
+                        <div id="signupSpinner" class="hidden absolute inset-0 flex items-center justify-center">
+                            <div class="loading-spinner"></div>
+                        </div>
+                        <svg class="w-5 h-5 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mt-6">
+                    <h4 class="font-medium text-emerald-800 mb-2">Enhanced Account Features:</h4>
+                    <ul class="text-sm text-emerald-700 space-y-1">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Personalized learning recommendations
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Progress tracking across multiple exams
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Customized AI tutoring based on preferences
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Save and bookmark learning resources
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden bg-success-50 border border-success-200 rounded-md p-4 mt-6" role="alert" aria-live="polite">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-success-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-success-800" id="successTitle">
+                                Account Created Successfully!
+                            </h3>
+                            <div class="mt-2 text-sm text-success-700">
+                                <p id="successText">Please check your email for a verification link before logging in.</p>
+                            </div>
+                            <div class="mt-4">
+                                <a href="student_access.html" class="btn btn-success">Go to Login</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center">
+                <a href="homepage.html" class="inline-flex items-center text-slate-600 hover:text-slate-900 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Back to Homepage
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-semibold text-white">ExamGrader</span>
+                    </div>
+                    <p class="text-slate-400 mb-4 max-w-md">
+                        Revolutionizing educational assessment with AI-powered grading and personalized feedback for enhanced learning outcomes.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="text-slate-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="teacher_login.html" class="text-slate-400 hover:text-white transition-colors">Teacher Login</a></li>
+                        <li><a href="student_access.html" class="text-slate-400 hover:text-white transition-colors">Student Access</a></li>
+                        <li><a href="javascript:void(0)" class="text-slate-400 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-slate-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-slate-400 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-slate-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center">
+                <p class="text-slate-400">
+                    © 2025 ExamGrader Platform. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Supabase client
+            const supabase = window.supabase.createClient(
+                'https://vhlsrdrijhwvfqygseng.supabase.co',
+                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZobHNyZHJpamh3dmZxeWdzZW5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzMjYwNjksImV4cCI6MjA3NDkwMjA2OX0.KHO6Xyrg5wb3nSio4mJGcMPP1e1XH4XOkzC-dYr9mkY'
+            );
+
+            function showFieldError(fieldId, show = true, message = '') {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    if (show) {
+                        errorElement.classList.remove('hidden');
+                        if (inputElement) inputElement.classList.add('border-error-500');
+                    } else {
+                        errorElement.classList.add('hidden');
+                        if (inputElement) inputElement.classList.remove('border-error-500');
+                    }
+                }
+            }
+
+            function showGeneralError(message) {
+                const generalError = document.getElementById('generalError');
+                generalError.textContent = message;
+                generalError.classList.remove('hidden');
+                setTimeout(() => generalError.classList.add('hidden'), 5000);
+            }
+
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function setLoadingState(loading) {
+                const button = document.getElementById('signupBtn');
+                const buttonText = document.getElementById('signupText');
+                const spinner = document.getElementById('signupSpinner');
+                if (loading) {
+                    button.disabled = true;
+                    button.classList.add('opacity-75');
+                    buttonText.classList.add('invisible');
+                    spinner.classList.remove('hidden');
+                } else {
+                    button.disabled = false;
+                    button.classList.remove('opacity-75');
+                    buttonText.classList.remove('invisible');
+                    spinner.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('studentSignupForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Get form values
+                const fullName = document.getElementById('fullName').value.trim();
+                const studentId = document.getElementById('signupStudentId').value.trim();
+                const email = document.getElementById('studentEmail').value.trim();
+                const semester = document.getElementById('semester').value;
+                const password = document.getElementById('studentPassword').value;
+
+                // Reset errors
+                ['fullName', 'signupStudentId', 'studentEmail', 'semester', 'studentPassword'].forEach(field => {
+                    showFieldError(field, false);
+                });
+                document.getElementById('generalError').classList.add('hidden');
+
+                let hasErrors = false;
+
+                // Validation
+                if (!fullName) {
+                    showFieldError('fullName', true, 'Full name is required');
+                    hasErrors = true;
+                }
+                // Remove Student ID format validation
+                if (!studentId) {
+                    showFieldError('signupStudentId', true, 'Student ID is required');
+                    hasErrors = true;
+                }
+                if (!email || !validateEmail(email)) {
+                    showFieldError('studentEmail', true, 'Please enter a valid email address');
+                    hasErrors = true;
+                }
+                if (!semester) {
+                    showFieldError('semester', true, 'Please select your semester');
+                    hasErrors = true;
+                }
+                if (password.length < 6) {
+                    showFieldError('studentPassword', true, 'Password must be at least 6 characters');
+                    hasErrors = true;
+                }
+                if (hasErrors) return;
+
+                setLoadingState(true);
+
+                // Supabase sign up
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: fullName,
+                            student_id: studentId,
+                            semester: semester
+                        },
+                        emailRedirectTo: window.location.origin + '/pages/student_access.html'
+                    }
+                });
+
+                setLoadingState(false);
+
+                if (error) {
+                    if (error.message && error.message.includes('User already registered')) {
+                        showFieldError('studentEmail', true, 'This email is already registered.');
+                    } else {
+                        showGeneralError(error.message || 'Signup failed. Please try again.');
+                    }
+                    return;
+                }
+
+                // Show success message
+                document.getElementById('successMessage').classList.remove('hidden');
+                document.getElementById('successText').textContent = "Please check your email for a verification link. If you don't receive it, check your spam folder or contact support.";
+
+                // Optionally clear the form
+                document.getElementById('studentSignupForm').reset();
+            });
+
+            // Real-time validation
+            ['fullName', 'signupStudentId', 'studentEmail', 'semester', 'studentPassword'].forEach(fieldId => {
+                const element = document.getElementById(fieldId);
+                if (element) {
+                    element.addEventListener('input', function() {
+                        showFieldError(fieldId, false);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
