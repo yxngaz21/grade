@@ -1,0 +1,6 @@
+# This directory contains resume datasets
+# Add your CSV or JSON files here
+
+# Example format:
+# resume_text,category
+# "Resume content...",Data Science
